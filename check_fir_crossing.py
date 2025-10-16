@@ -1,9 +1,9 @@
-from boundary.fir_data import radars_list, fir_data_radars
+from boundary.fir_data import radars_list
 from print_in_polar import draw_flight_in_polar
 import numpy
 
 
-def check_fir_crossing(flight_radar_data, title, radar_sic_code, if_print):
+def check_fir_crossing(flight_radar_data, title, radar_sic_code, if_print=False):
     with open(radars_list[radar_sic_code], 'r') as f:
         boundary_data = f.readlines()
     boundary_rho_data = []
@@ -11,8 +11,8 @@ def check_fir_crossing(flight_radar_data, title, radar_sic_code, if_print):
     for i in range(1, (len(boundary_data))):
         if boundary_data[i].strip():
             data_string = boundary_data[i].split(',')
-        boundary_rho_data.append(float(data_string[4]))
-        boundary_theta_data.append(float(data_string[3]))
+            boundary_rho_data.append(float(data_string[4]))
+            boundary_theta_data.append(float(data_string[3]))
     # print(boundary_theta_data)
 
     flight_data_in_fir = []
@@ -25,7 +25,7 @@ def check_fir_crossing(flight_radar_data, title, radar_sic_code, if_print):
 
         # print(j, boundary_theta_data[idx], boundary_rho_data[idx])
         if boundary_rho_data[idx] >= j[1]:
-            flight_data_in_fir.append((j))
+            flight_data_in_fir.append(j)
     # print(flight_data_in_fir)
 
     if flight_data_in_fir:
